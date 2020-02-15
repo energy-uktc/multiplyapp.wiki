@@ -76,11 +76,74 @@ To verify that kubectl communicates correctly with the cluster run
 
 You should receive result similar to this:
 
-Kubernetes master is running at https://172.17.136.221:8443
-KubeDNS is running at https://172.17.136.221:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
-To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+> Kubernetes master is running at https://172.17.136.221:8443
 
+> KubeDNS is running at https://172.17.136.221:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
 
+> To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+Go to multiply-app project folder and execute:
+
+>kubectl apply -f deployment.yaml
+
+To verify the deployment run
+>kubectl get all
+
+You will receive information about the cluster deployments , services and pods.
+After that run the below command in order to make the service accessible from outside:
+>minikube service multiplyapp
+
+This command will start the browser, opening {hostname}:{port}. This is the address of the hosted service.
+You can verify that the application is running by executing 
+>curl "{hostname}:{port}/multiply?operand1=2&operand2=15"
+
+You should receive:
+
+{"result":"30"}
+
+### Deployment on Google Cloud Platform
+Follow the instruction to install [Google Cloud CLI](https://cloud.google.com/sdk/docs/) - gcloud
+
+You will need Google Cloud account with billing enabled.Create a new project in Google cloud platform - https://console.cloud.google.com/
+
+When the project is created, open the project dashboard and from navigation menu click on Kubernetes Engine.You will be asked to enable billing for this project.
+
+Click Create Cluster.Select zone us-central1-a. Machine type: n1-standard-1 (2 vCPU, 3.75 GB memory) and click Create.
+
+On your local machine run:
+
+>gcloud init.
+
+When the cluster is ready run:
+>gcloud container clusters get-credentials {clusterName} --zone us-central1-a --project {projectId}
+
+>kubectl create clusterrolebinding cluster-admin-binding --clusterrole=cluster-admin --user={useraccount}
+
+In another terminal go to multiply-app project directory.
+Execute:
+>kubectl config current-context
+
+to ensure that gcp is your current context.
+
+If not execute:
+
+>kubectl config use-context gke_multiply-app-268317_us-central1-a_standard-cluster-2 ( or whatever is the name of GKE context )
+
+To deploy the project to GKE execute:
+
+>kubectl apply -f deployment-gcp.yaml
+
+After that run :
+>kubectl get services
+
+Under EXTERNAL-IP, you should see the external IP address of your kubernetes service.
+Use it to access the REST Api.
+
+In order to check that the pods are running , execute:
+
+>kubectl get pods
+
+If the pod is not in ready state , wait until the status become Running.
 
 
 
