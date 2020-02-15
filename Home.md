@@ -15,8 +15,8 @@ This project provides a REST api for multiplying very large integers.
 Send GET request to http://{hostname}:{port}/multiply
 
 Query parameters:
-* operand1 - Negative or positive number
-* operand2 - Negative or positive number
+* operand1 - Negative or positive number without fractions
+* operand2 - Negative or positive number without fractions
 
 If value for operand1 or operand2 is not specified a default value 0 is used.
 
@@ -35,6 +35,27 @@ Response:
     "result": "6"
 }`
 
+
+Request:
+
+GET http://localhost:8080/multiply?operand1=2&operand2=a
+
+Response:
+
+`{
+    "errorMessage": "Illegal format..Please specify correct number values for operand1 and operand2 parameters."
+}`
+
+Request:
+
+GET http://localhost:8080/multiply?operand1=2
+
+Response:
+
+`{
+    "result": "0"
+}`
+
 ## Prerequisites for building the project
 You need to install [Docker Desktop](https://docs.docker.com/)
 
@@ -46,7 +67,22 @@ To update the image in Docker Hub run:
 >docker push energyuktc/multiplyapp:latest
 
 ## Deploy the project in Kubernetes cluster
-You need to install Kubernetes command-line tool [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl) in order to run commands against Kubernetes clusters
+You need to install Kubernetes command-line tool [kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl) in order to run commands against Kubernetes clusters.
+
+### Deployment on a local Kubernetes environment - Minikube
+Install Minikube following the [instructions](https://kubernetes.io/docs/tasks/tools/install-minikube/). After that leave the cluster running.
+To verify that kubectl communicates correctly with the cluster run 
+>kubectl cluster-info
+
+You should receive result similar to this:
+
+Kubernetes master is running at https://172.17.136.221:8443
+KubeDNS is running at https://172.17.136.221:8443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+
+
+
+
 
 
 
