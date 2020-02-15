@@ -7,7 +7,8 @@ This project is created using:
 
 [Visual Studio Code](https://code.visualstudio.com/) editor
 
-Every push to this repository automatically updates the [Docker Hub repository](https://hub.docker.com/repository/docker/energyuktc/multiplyapp)  
+The docker image created from this app could be found in [Docker Hub repository](https://hub.docker.com/repository/docker/energyuktc/multiplyapp) . Every push to this repository triggers a new image build.
+
 ## Project description
 This project provides a REST api for multiplying very large integers.
 
